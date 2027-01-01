@@ -67,8 +67,9 @@ CLOSE_BIND = Template("""
 hl.bind(${key}, hl.dsp.window.close(), { description = "Close window" })
 """)
 
-# A desktop rather than a tiling session: windows float and open centred.
-FLOAT_RULE = """hl.window_rule({ match = { class = ".*" }, float = true, center = true })
+# A desktop rather than a tiling session: windows float and open centred. One
+# larger than the screen would have its title bar and tabs out of reach.
+FLOAT_RULE = """hl.window_rule({ match = { class = ".*" }, float = true, center = true, max_size = { "monitor_w", "monitor_h" } })
 """
 
 # Services the sandbox's private D-Bus starts on demand (file pickers and other
