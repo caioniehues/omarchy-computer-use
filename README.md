@@ -90,6 +90,20 @@ claude mcp add agentdesk -- python3 ~/.local/share/omarchy-computer-use/bin/agen
 Other MCP clients (Codex, opencode, …) can use the same command:
 `python3 /path/to/omarchy-computer-use/bin/agentdesk mcp`.
 
+### Grok Bot
+
+Grok Bot's desktop app can run the MCP server as a local connector:
+**Connect apps → Add a custom connector**, set to run on this computer.
+
+- Command: `/path/to/omarchy-computer-use/bin/agentdesk`
+- Arguments: `mcp`
+
+Grok Bot starts connectors with only a few variables such as `HOME` and `PATH`.
+`agentdesk` then finds your Hyprland session through the systemd user manager, so
+no wrapper script is needed. Grok Bot connects as `grok-bot-desktop`, the name to
+give a [role](#roles). It stops a connector it has not used for 10 minutes, which
+also stops a desktop the connector started (see `stop_on_exit`).
+
 ### Omarchy bar widget
 
 ```bash

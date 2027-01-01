@@ -323,6 +323,10 @@ class Computer:
         return command
 
     def open_url(self, url):
+        # A browser reads a leading dash as an option, and some options run
+        # commands, which a role without open.command must not reach.
+        if url.lstrip().startswith("-"):
+            raise DeskError(f"not a URL: {url!r}")
         argv = [self.browser(), *self.cfg["browser_args"], url]
         return self.launch(" ".join(shlex.quote(a) for a in argv))
 
